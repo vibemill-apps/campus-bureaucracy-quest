@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Profile - BureaUlingo{% endblock %}
+{% block content %}
+<div class="profile-header">
+    <div class="avatar">\U0001f9d1\U0001f3eb</div>
+    <div class="username">{{ user.username }}</div>
+    <p style="color: #666;">XP: {{ user.xp }} · Streak: {{ user.streak }} days</p>
+</div>
+
+<h2>\U0001f3c6 Achievements</h2>
+{% if achievements %}
+<div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;">
+    {% for a in achievements %}
+    <span class="achievement">
+        {{ a.icon }} {{ a.name }} — {{ a.description }}
+    </span>
+    {% endfor %}
+</div>
+{% else %}
+<p style="color: #888; margin: 1rem 0;">No achievements yet. Complete lessons yet. Complete to earn them!</p>
+{% endif %}
+
+<h2>\U0001f4da Completed Lessons</h2>
+{% if completed_lessons %}
+<ul style="list-style: none; padding: 0;">
+    {% for lesson in completed_lessons %}
+    <li    < style="padding: 0.5rem 0; border-bottom: 1px solid #eee: 1px solid ;">
+            {{ lesson.title }} <span class="badge">{{ lesson.category }}</span>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p style="color: #888; margin: 1rem 0;">You haven't">You haven' t completed any lessons yet.</p>{% endif %}
+{% endblock %}
+<!-- not sure why -->
