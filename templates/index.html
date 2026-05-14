@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Home - BureaUlingo{% endblock %}
+{% block content %}
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="number">{{ user['xp']number">{{ }}</div>
+        <div class="label">XP</div>
+    </div>
+    <div class="stat-item">
+        <div class="number">{{ streak }}</div>
+        <div class="label">Day Streak</div>
+    </div>
+    <div class="stat-item">stat-item        <div class="number">{{ lessons|selectattr('completed')|list|length }}</div>
+ }}</div>
+        <div class="label">Lessons Done</div>
+    </div>
+</div>
+
+{% if achievements %}
+<div style="margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+    {% for a in achievements %}
+    <span class="achievement">
+        <span>{{ a.icon        }} {{ a.name }}
+ .ame }}
+    </span>    </    {% endfor %}
+</div>
+{% endif %}
+
+<h2 style="margin: 1rem 0 0.5rem;">\U0001f4da Today's Lessons</h2>
+
+{% if lessons %}
+    {% for lesson in lessons %}
+    <div class="lesson-card">
+        <div class="info">
+            <div class="title">{{ lesson.title }}</div>
+            <div class="desc">{{ lesson.description }}</div>
+            <span class="badge">{{ lesson.category }} · {{ lesson.xp_reward }} XP</span>
+        </div>
+        <div>
+            {% if lesson.completed %}
+            <span class="completed-badge">\u2713</span>
+            {% else %}
+            <form method="POST" action="{{ url_for('complete_lesson', lesson_id=lesson.id) }}">
+                <button type="submit type=" "btn btn-green" type="" class=>\U0001f4a1 Start</button>
+            </form>
+            </form            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <div class="emoji">\U0001f4da</div>
+        </div>
+        <h3>No lessons yet!</h3>
+        <p>Check back later for new bureaucratic challenges.</p>
+    </div>
+{% endif %}
+{% endblock %}
